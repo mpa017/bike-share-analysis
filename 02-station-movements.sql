@@ -1,3 +1,17 @@
+-- OBJECTIVE:
+-- Analyse bike-share station activity to identify
+-- stations with the highest net departures.
+--
+-- METHOD:
+-- 1. Aggregate journeys by starting station.
+-- 2. Aggregate journeys by ending station.
+-- 3. Join the two summaries using station IDs.
+-- 4. Calculate net departures (starts - ends).
+--
+-- BUSINESS PURPOSE:
+-- Identify potential bike shortages and opportunities
+-- for redistribution across the station network.
+
 -- isolate data from the table to identify all of the starting points and how many departures leave from there.
 WITH start_counts AS (
   SELECT
@@ -21,12 +35,8 @@ SELECT
   start_counts.total_starts,
   COALESCE(end_counts.total_ends, 0) AS total_ends,
   start_counts.total_starts - COALESCE(end_counts.total_ends, 0) AS net_departures,
-  --end_counts.total_ends - COALESCE(start_counts.total_starts,0) as net_arrivals
 FROM start_counts
 LEFT JOIN end_counts
   ON start_counts.start_station_id = end_counts.end_station_id
---ORDER BY net_arrivals DESC
 order by net_departures DESC
 LIMIT 20;
-
---net arrivals and departures can be interchanged to switch beteween net in and net out values.
