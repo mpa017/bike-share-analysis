@@ -31,6 +31,9 @@ Data visualisation (planned)
 
 Project Status
 
+02-station-movements 
+<img width="722" height="592" alt="image" src="https://github.com/user-attachments/assets/ce37e48c-c94b-40cf-8b78-d6994711cff7" />
+
 Currently developing the SQL analysis and investigating station-level journey patterns.
 
 Intended Outcome
