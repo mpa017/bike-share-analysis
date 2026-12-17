@@ -34,7 +34,7 @@ SELECT
   start_counts.name,
   start_counts.total_starts,
   COALESCE(end_counts.total_ends, 0) AS total_ends,
-  start_counts.total_starts - COALESCE(end_counts.total_ends, 0) AS net_departures,
+  start_counts.total_starts - COALESCE(end_counts.total_ends, 0) AS net_departures
 FROM start_counts
 LEFT JOIN end_counts
   ON start_counts.start_station_id = end_counts.end_station_id
