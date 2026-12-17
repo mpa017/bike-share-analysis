@@ -3,14 +3,15 @@
 -- stations with the highest net departures.
 --
 -- METHOD:
--- 1. Aggregate journeys by starting station.
--- 2. Aggregate journeys by ending station.
+-- 1. Aggregate total departures by starting station.
+-- 2. Aggregate total arrivals by ending station.
 -- 3. Join the two summaries using station IDs.
 -- 4. Calculate net departures (starts - ends).
 --
 -- BUSINESS PURPOSE:
--- Identify potential bike shortages and opportunities
--- for redistribution across the station network.
+-- Combine station-level departure and arrival totals.
+-- Calculate net departures to identify potential
+-- redistribution opportunities.
 
 -- isolate data from the table to identify all of the starting points and how many departures leave from there.
 WITH start_counts AS (
