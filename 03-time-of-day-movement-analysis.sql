@@ -14,8 +14,10 @@
 
 --
 -- split all departures into rush hour slots to track key activity time - mornings, evenings or other.
+-- rush hour assumptions:
 -- mornings cover monday to friday between 07:00 and 09:59.
 -- evenings cover monday to friday between 16:00 and 18:59.
+-- these assumptions may be refined to be more particular.
 -- other covers every other period of time across the week.
 with departure_counts as ( 
 SELECT
